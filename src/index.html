@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOIR ESSENCE — Luxury Fragrance House</title>
+  <meta name="description" content="Discover the art of fine perfumery. Three signature scents crafted from the world's most precious ingredients.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖤</text></svg>">
+  <link rel="stylesheet" href="./css/main.css">
+  <link rel="stylesheet" href="./css/store.css">
+</head>
+<body>
+
+  <!-- ═══ Header ═══ -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="#" class="header-logo">Noir <span>Essence</span></a>
+
+      <nav class="header-nav" id="header-nav">
+        <a href="#collection">Collection</a>
+        <a href="#story">Our Story</a>
+        <a href="/dashboard.html" class="dashboard-link">Dashboard</a>
+      </nav>
+
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <button class="cart-btn" id="cart-toggle" aria-label="Open cart">
+          <svg class="cart-icon" viewBox="0 0 24 24">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ Hero Section ═══ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-particles"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-label label">Extrait de Parfum</div>
+      <h1 class="hero-title display-xl">The Art of<br><span class="accent-text">Essence</span></h1>
+      <p class="hero-subtitle">Three signature scents. Crafted from the world's most precious ingredients.</p>
+      <div class="hero-actions">
+        <a href="#collection" class="btn btn-primary btn-lg">Discover Collection</a>
+        <a href="#story" class="btn btn-outline">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span class="label">Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ═══ Products Section ═══ -->
+  <section class="products-section section" id="collection">
+    <div class="container">
+      <div class="products-header reveal">
+        <div class="label accent-text">The Collection</div>
+        <h2 class="display-md">Three Signatures,<br>Infinite Stories</h2>
+      </div>
+      <div class="products-grid" id="products-grid">
+        <!-- Products rendered by JS -->
+        <div style="grid-column: 1 / -1; text-align: center; padding: 4rem;">
+          <div class="spinner" style="margin: 0 auto;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ About Section ═══ -->
+  <section class="about-section section" id="story">
+    <div class="container">
+      <div class="about-content">
+        <div class="label accent-text reveal">Our Story</div>
+        <h2 class="display-md reveal reveal-delay-1">Born from<br>Obsession</h2>
+        <div class="about-divider reveal reveal-delay-2"></div>
+        <p class="body-lg reveal reveal-delay-3">
+          NOIR ESSENCE was founded on a singular belief: that a fragrance should be more than a scent — it should be an experience, a memory, a statement. Each of our three signature creations is the result of years of exploration, sourcing the rarest ingredients from six continents.
+        </p>
+        <p class="body-lg reveal reveal-delay-4">
+          We don't follow trends. We don't mass-produce. Every bottle is a handcrafted invitation to discover something extraordinary about yourself.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Product Detail Modal ═══ -->
+  <div class="product-modal-overlay" id="product-modal">
+    <button class="product-modal-close" aria-label="Close">✕</button>
+    <div class="product-modal">
+      <div class="product-modal-image">
+        <img src="" alt="">
+      </div>
+      <div class="product-modal-content">
+        <h2 class="product-modal-name"></h2>
+        <p class="product-modal-tagline"></p>
+        <p class="product-modal-description"></p>
+        <div class="product-modal-notes">
+          <div class="label">Fragrance Notes</div>
+          <p></p>
+        </div>
+        <div class="product-modal-price"></div>
+        <div class="product-modal-actions">
+          <button class="btn btn-primary modal-add-to-cart" data-product-id="">Add to Cart</button>
+          <button class="btn btn-outline" onclick="document.getElementById('product-modal').classList.remove('active'); document.body.style.overflow='';">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Cart Overlay ═══ -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+
+  <!-- ═══ Cart Drawer ═══ -->
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h2>Your Cart</h2>
+      <button class="cart-drawer-close" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty">
+        <div class="cart-empty-icon">✦</div>
+        <p>Your cart is empty</p>
+      </div>
+    </div>
+    <div class="cart-drawer-footer">
+      <div class="cart-total">
+        <span class="cart-total-label">Total</span>
+        <span class="cart-total-value">$0.00</span>
+      </div>
+      <button class="btn btn-primary checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ═══ Checkout Modal ═══ -->
+  <div class="checkout-overlay" id="checkout-modal">
+    <div class="checkout-modal">
+      <div class="checkout-header">
+        <h2>Checkout</h2>
+        <button class="checkout-close cart-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <form class="checkout-form" id="checkout-form">
+        <div class="form-group">
+          <label for="checkout-name">Full Name *</label>
+          <input type="text" id="checkout-name" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label for="checkout-email">Email Address *</label>
+          <input type="email" id="checkout-email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="checkout-address">Shipping Address</label>
+          <textarea id="checkout-address" rows="3" placeholder="Enter your shipping address"></textarea>
+        </div>
+        <div class="checkout-summary" id="checkout-summary">
+          <!-- Populated by JS -->
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg">Complete Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══ Footer ═══ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="header-logo">Noir <span>Essence</span></div>
+          <p>The art of fine perfumery. Each fragrance tells a story of rare ingredients, masterful craftsmanship, and timeless elegance.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-links-group">
+            <h4>Explore</h4>
+            <a href="#collection">Collection</a>
+            <a href="#story">Our Story</a>
+            <a href="/dashboard.html">Dashboard</a>
+          </div>
+          <div class="footer-links-group">
+            <h4>Support</h4>
+            <a href="#">Shipping & Returns</a>
+            <a href="#">Contact Us</a>
+            <a href="#">FAQ</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 NOIR ESSENCE. All rights reserved.</span>
+        <span>Crafted with obsession</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══ Toast Container ═══ -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ═══ Scripts ═══ -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

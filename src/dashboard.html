@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — NOIR ESSENCE</title>
+  <meta name="description" content="NOIR ESSENCE admin dashboard — sales analytics, order management, and store insights.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+  <link rel="stylesheet" href="./css/main.css">
+  <link rel="stylesheet" href="./css/dashboard.css">
+</head>
+<body>
+
+  <!-- ═══ Login Screen ═══ -->
+  <div class="login-screen" id="login-screen">
+    <div class="login-card">
+      <span class="header-logo">Noir <span>Essence</span></span>
+      <div class="label" style="margin-top: 0.5rem;">Admin Dashboard</div>
+      <form class="login-form" id="login-form">
+        <input type="password" id="login-password" placeholder="Enter admin password" autocomplete="current-password" required>
+        <button type="submit" class="btn btn-primary">Authenticate</button>
+      </form>
+      <div class="login-error" id="login-error"></div>
+    </div>
+  </div>
+
+  <!-- ═══ Dashboard ═══ -->
+  <div class="dashboard" id="dashboard">
+
+    <!-- ─── Header ─── -->
+    <header class="dash-header">
+      <div class="container">
+        <div class="dash-header-left">
+          <a href="/" class="header-logo">Noir <span>Essence</span></a>
+          <nav class="dash-nav">
+            <a href="#" class="active">Overview</a>
+            <a href="/">Visit Store</a>
+          </nav>
+        </div>
+        <div class="dash-header-right">
+          <button class="dash-refresh-btn" id="refresh-btn">
+            <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Refresh
+          </button>
+          <button class="btn btn-ghost btn-sm" id="logout-btn">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ─── Content ─── -->
+    <main class="dash-content">
+      <div class="container">
+
+        <h1 class="dash-title">Dashboard</h1>
+        <p class="dash-subtitle">Welcome back. Here's what's happening with your store.</p>
+
+        <!-- ─── Stats ─── -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-label">
+              <span class="label">Total Revenue</span>
+              <div class="stat-card-icon">
+                <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+            </div>
+            <div class="stat-card-value" id="stat-revenue">$0.00</div>
+            <div class="stat-card-change">↑ All time</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-label">
+              <span class="label">Total Orders</span>
+              <div class="stat-card-icon">
+                <svg viewBox="0 0 24 24"><rect x="1" y="3" width="22" height="18" rx="2" ry="2"/><line x1="1" y1="9" x2="23" y2="9"/></svg>
+              </div>
+            </div>
+            <div class="stat-card-value" id="stat-orders">0</div>
+            <div class="stat-card-change">↑ All time</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-label">
+              <span class="label">Page Views</span>
+              <div class="stat-card-icon">
+                <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+            </div>
+            <div class="stat-card-value" id="stat-views">0</div>
+            <div class="stat-card-change">↑ All time</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-label">
+              <span class="label">Conversion Rate</span>
+              <div class="stat-card-icon">
+                <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </div>
+            </div>
+            <div class="stat-card-value" id="stat-conversion">0%</div>
+            <div class="stat-card-change">Orders / Views</div>
+          </div>
+        </div>
+
+        <!-- ─── Charts ─── -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3 class="chart-card-title">Revenue Over Time</h3>
+              <span class="label">Daily</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="sales-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3 class="chart-card-title">Product Split</h3>
+              <span class="label">Units Sold</span>
+            </div>
+            <div class="chart-container" style="height: 200px;">
+              <canvas id="products-chart"></canvas>
+            </div>
+            <div class="donut-legend" id="products-legend"></div>
+          </div>
+        </div>
+
+        <!-- ─── Top Products ─── -->
+        <div class="charts-grid" style="margin-bottom: var(--space-2xl);">
+          <div class="orders-table-card">
+            <div class="chart-card-header">
+              <h3 class="chart-card-title">Recent Orders</h3>
+              <span class="label">Latest 10</span>
+            </div>
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody">
+                <tr>
+                  <td colspan="6" style="text-align: center; padding: 2rem;">
+                    <div class="spinner" style="margin: 0 auto;"></div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3 class="chart-card-title">Top Products</h3>
+              <span class="label">By Revenue</span>
+            </div>
+            <div class="top-products-list" id="top-products">
+              <div style="text-align: center; padding: 2rem;">
+                <div class="spinner" style="margin: 0 auto;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./js/dashboard.js"></script>
+</body>
+</html>
